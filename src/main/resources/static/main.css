@@ -1,0 +1,280 @@
+@import url("https://fonts.googleapis.com/css2?family=Caveat:wght@600&display=swap");
+
+/* MAIN PAGE */
+body {
+    margin: 0;
+    background: #0b281e;
+    color: #fff8e7;
+    font-family: Georgia, serif;
+    overflow-x: hidden;
+}
+
+.christmas-home {
+    width: min(900px, 90%);
+    margin: auto;
+    padding: 45px 0;
+    animation: christmasReveal 1.4s ease backwards;
+}
+
+h2 { color: #f5d477; }
+
+/* WELCOME */
+.welcome {
+    text-align: center;
+    padding: 65px 15px;
+    animation: welcomeReveal 1.5s ease backwards;
+}
+
+.welcome h1 {
+    color: #f5d477;
+    font-size: clamp(32px, 6vw, 55px);
+}
+
+.eyebrow {
+    color: #e6bd61;
+    letter-spacing: 3px;
+    font-size: 12px;
+}
+
+/* LOVE NOTE */
+.love-note {
+    background: #f7edda;
+    color: #244333;
+    padding: 35px;
+    border-radius: 12px;
+    text-align: center;
+    line-height: 1.9;
+    margin: 30px auto;
+    max-width: 650px;
+}
+
+.love-note h2 { color: #7a1420; }
+
+/* PHOTOS */
+.memories {
+    text-align: center;
+    padding: 40px 0;
+}
+
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 50px 30px;
+    padding: 20px 10px;
+}
+
+.memory {
+    position: relative;
+    padding: 12px 12px 16px;
+    margin: 0;
+    border-radius: 6px;
+    cursor: pointer;
+    rotate: -4deg;
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.45);
+    transition: rotate 0.3s, scale 0.3s, box-shadow 0.3s;
+    animation: dropIn 0.8s ease backwards;
+}
+
+/* candy cane */
+.memory:nth-child(1) {
+    background: repeating-linear-gradient(45deg, #c1121f 0 14px, #fff8e7 14px 28px);
+}
+
+/* holly green */
+.memory:nth-child(2) {
+    background: linear-gradient(135deg, #0f5132, #2e8b57, #0f5132);
+    rotate: 3deg;
+    translate: 0 35px;
+    animation-delay: 0.2s;
+}
+
+/* golden ornament */
+.memory:nth-child(3) {
+    background: linear-gradient(135deg, #b8860b, #ffe08a, #c99a2e);
+    rotate: 2deg;
+    animation-delay: 0.4s;
+}
+
+/* wrapping paper */
+.memory:nth-child(4) {
+    background: repeating-linear-gradient(-45deg, #146b3a 0 18px, #bb2528 18px 36px);
+    rotate: -3deg;
+    translate: 0 35px;
+    animation-delay: 0.6s;
+}
+
+/* bow on top */
+.memory::before {
+    position: absolute;
+    top: -22px;
+    left: 0;
+    width: 100%;
+    font-size: 34px;
+}
+
+.memory img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: 3px;
+}
+
+.memory p {
+    background: #fff8e7;
+    color: #7a1420;
+    border: 2px dashed #146b3a;
+    border-radius: 8px;
+    padding: 8px;
+    margin: 12px 0 0;
+    font: 600 22px/1.2 Caveat, cursive;
+}
+
+.memory:hover,
+.memory.memory-selected {
+    rotate: 0deg;
+    scale: 1.06;
+    z-index: 2;
+}
+
+.memory.memory-selected { box-shadow: 0 0 22px #f5d477; }
+
+/* MUSIC */
+.music {
+    text-align: center;
+    background: #164532;
+    padding: 35px 20px;
+    border: 1px solid #d6b65d;
+    border-radius: 12px;
+    margin: 75px 0 45px;
+}
+
+/* SURPRISE NOTE */
+.surprise-message {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+#love-button {
+    background: #b3202a;
+    color: white;
+    border: 1px solid #f5d477;
+    padding: 14px 24px;
+    border-radius: 30px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+#love-button:hover { transform: scale(1.06); }
+
+#love-message {
+    color: #f5d477;
+    font-size: 18px;
+    margin-top: 25px;
+    min-height: 30px;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+#love-message.message-visible { opacity: 1; }
+
+/* CLOSING */
+.closing {
+    text-align: center;
+    padding: 50px 15px;
+    line-height: 1.8;
+}
+
+.closing span {
+    color: #e7bd65;
+    font-style: italic;
+}
+
+/* SNOW AND SPARKLES */
+.snowflake,
+.sparkle {
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+.snowflake {
+    top: -20px;
+    color: white;
+    animation: snowfall linear forwards;
+}
+
+.sparkle {
+    color: #ffd76a;
+    font-size: 28px;
+    animation: sparkleBurst 2.4s ease-out forwards;
+}
+
+/* ANIMATIONS */
+@keyframes christmasReveal {
+    from { opacity: 0; transform: translateY(25px); }
+}
+
+@keyframes welcomeReveal {
+    from { opacity: 0; transform: translateY(20px); }
+}
+
+@keyframes dropIn {
+    from { opacity: 0; transform: translateY(-40px); }
+}
+
+@keyframes snowfall {
+    to { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+}
+
+@keyframes sparkleBurst {
+    0%   { opacity: 0; transform: scale(0); }
+    30%  { opacity: 1; transform: translateY(-40px) scale(1.5); }
+    100% { opacity: 0; transform: translateY(-150px) scale(0.3); }
+}
+
+/* PHONES */
+@media (max-width: 550px) {
+    .photo-grid { grid-template-columns: 1fr; }
+    .memory:nth-child(n) { translate: 0 0; }
+    .love-note { padding: 25px 18px; }
+}
+
+.love-note {
+    background: repeating-linear-gradient(#fff8e7 0 37px, #e8cfc4 37px 38px);
+    border: 8px double #b3202a;
+    box-shadow: 0 0 30px rgba(245, 212, 119, 0.45);
+}
+.love-note summary {
+    list-style: none;
+    cursor: pointer;
+    color: #b3202a;
+    font: 600 34px/1.4 Caveat, cursive;
+}
+.love-note p { font: 600 25px/38px Caveat, cursive; color: #3b2a20; }
+.love-note[open] p { animation: welcomeReveal 1s ease backwards; }
+.love-note[open] p:nth-of-type(2) { animation-delay: 0.7s; }
+.love-note[open] p:nth-of-type(3) { animation-delay: 1.4s; }
+.love-note[open] p:nth-of-type(4) { animation-delay: 2.1s; }
+.note-btn {
+    background: #b3202a; color: white; border: 2px solid #f5d477;
+    padding: 12px 24px; border-radius: 30px; cursor: pointer;
+}
+#letter {
+    width: min(420px, 85vw);
+    padding: 30px;
+    background: #fff8e7;
+    color: #3b2a20;
+    border: 8px double #b3202a;
+    border-radius: 12px;
+    text-align: center;
+    font: 600 24px/1.5 Caveat, cursive;
+}
+#letter h3 { color: #b3202a; margin-top: 0; }
+#letter::backdrop { background: rgba(0, 0, 0, 0.7); }
+#letter[open] { animation: popUp 0.5s ease; }
+
+@keyframes popUp {
+    from { opacity: 0; transform: scale(0.3) rotate(-8deg); }
+}

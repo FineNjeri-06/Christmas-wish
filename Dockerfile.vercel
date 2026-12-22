@@ -1,0 +1,9 @@
+FROM maven:3-eclipse-temurin-21 AS build
+WORKDIR /app
+COPY . .
+RUN mvn -q package -Dmaven.test.skip=true
+
+FROM eclipse-temurin:21-jre
+COPY --from=build /app/target/*.jar /app.jar
+ENV PORT=80
+CMD ["java", "-jar", "/app.jar"]
