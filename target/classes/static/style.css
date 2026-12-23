@@ -1,0 +1,203 @@
+/* CHRISTMAS THEMED CSS */
+body{
+    background: radial-gradient(circle at top, #1b6245 0%, #0b281e 75%);
+    color: #fff8e7;
+    text-align: center;
+    font-family:Georgia, 'Times New Roman', Times, serif;
+    min-height: 100vh;
+    margin: 0;
+    padding: 30px 15px;
+}
+
+/* CHRISTMAS LIGHTS/ PASSWORD DOTS*/
+
+#dots{
+    margin: 25px 0;
+}
+
+#dots span{
+    display: inline-block;
+    width: 15px;
+    height: 15px;
+    margin: 7px;
+    border: 2px solid #e9bd58;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.08);
+    box-shadow: 0 0 8px rgba(233,189,88,0.25);
+    transition: all 0.25s ease;
+}
+
+#dots span.filled{
+    background: #ffd76a;
+    border-color: #fff1b8;
+    box-shadow: 0 0 12px #ffd76a, 0 0 22px rgba(255, 215,106, 0.5);
+
+}
+
+/* NUMBER PAD */
+#pad{
+    display: grid;
+    grid-template-columns: repeat(3, 70px);
+    gap: 16px;
+    justify-content:center;
+    margin: 30px auto;
+}
+
+#pad button{
+    width: 70px;
+    height: 70px;
+    border-radius:50%;
+    border: 2px solid #e7c56b;
+    font-size: 24px;
+    font-family:Georgia, 'Times New Roman', Times, serif;
+    font-weight: bold;
+    background: linear-gradient(145deg, #bd2938, #791b2a);
+    color:#fff8e7;
+    cursor:pointer;
+    box-shadow: 0 5px 12px rgba(0,0,0,0.3);
+    transition: all 0.2s ease;
+}
+
+#pad button:hover{
+    background: linear-gradient(145deg, #e1b84f, #b88b2e);
+    color: #173b2c;
+    transform: translateY(-3px);
+    box-shadow: 0 0 16px rgba(255,215,106,0.5);
+}
+
+#pad button:active{
+    transform: scale(0.88);
+    background:#f5d477;
+    color: #173b2c;
+}
+
+/* DELETE BUTTON */
+#del{
+    grid-column: 1;
+    background: linear-gradient(145deg, #285c46, #143b2c);
+    border-color: #d5e5d5;
+}
+
+/* WRONG PASSWORD ANIMATION*/
+#dots.wrong span{
+    background: #ff354d;
+    border-color: #ff8a99;
+    box-shadow: 0 0 15px #ff354d;
+    animation: redflash 0.4s ease;
+}
+
+#lock-page.wrong{
+    animation: shake 0.4s ease;
+
+}
+
+#message {
+    min-height: 25px;
+    margin: 18px auto;
+    color: #ffd76a;
+    font-size: 15px;
+    font-weight:bold;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+#message.visible{
+    opacity: 1;
+    animation: messagePop 0.4s ease;
+}
+
+@keyframes redflash{
+    0%, 100% {transform: scale(1);}
+    50% {transform: scale(1.35);}
+}
+
+@keyframes messagePop{
+    from { transform: translateY(10px); opacity: 0;}
+    to{transform: translateY(0); opacity:1;}
+}
+
+/* UNLOCK TRANSITION*/
+#lock-page{
+    transition: opacity 0.8s ease, transform 0.8s ease;
+
+}
+
+#lock-page.shake {
+    animation: shake 0.4s ease;
+}
+
+#lock-page.unlocking{
+    opacity: 0;
+    transform: scale(1.15);
+    filter: blur(12px);
+    pointer-events: none;
+}
+
+#main-page.show{
+    animation: christmasReveal 1.4s cubic-bezier(.2,.8,.2,1) forwards;
+    pointer-events:auto;
+}
+
+@keyframes christmasReveal{
+    0% {
+        opacity: 0;
+        transform: scale(0.85) translateY(25px);
+        filter: blur(12px);
+    }
+    70% {
+        filter: blur(0);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+        filter: blur(0);
+    }
+}
+
+/* GOLDEN SPARKLE CELEBRATION */
+.sparkle{
+    position: fixed;
+    z-index: 9999;
+    pointer-events: none;
+    color: #ffd76a;
+    font-size: 22px;
+    animation: sparkleBurst 1.8s ease-out forwards;
+}
+
+@keyframes sparkleBurst{
+    0%{
+        opacity: 0;
+        transform: translateY(0) scale(0);
+    }
+    30% {
+        opacity: 1;
+        transform: translateY(-40px) scale(1.5) rotate(90deg);
+    }
+    100%{
+        opacity: 0;
+        transform: translateY(-150px) scale(0.3) rotate(180deg);
+    }
+}
+
+/* Snowflakes*/
+.snowflake {
+    position: fixed;
+    top: -20px;
+    z-index: 9998;
+    pointer-events: none;
+    color: white;
+    opacity: 0.8;
+    animation: snowfall linear forwards;
+}
+
+@keyframes snowfall {
+    to{
+        transform: translateY(110vh) translateX(30px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes shake{
+    25% {transform: translateX(-12px);}
+    75% {transform: translateX(12px);}
+}

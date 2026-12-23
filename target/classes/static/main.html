@@ -1,0 +1,155 @@
+<!Doctype html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <title> CHRISTMAS NOTE </title>
+        <link rel="stylesheet" href="style.css">
+
+        <link rel="stylesheet" href="main.css">
+        </head>
+
+        <body>
+        <main class="christmas-home">
+            <header class="welcome">
+                <p class="eyebrow"> A little christmas magic </p>
+                <h1> MERRY CHRISTMAS LATOYA </h1>
+
+                <p>
+                    A little piece of my heart,
+                    felt like i should share with you
+                </p>
+            </header>
+
+            <!--CHRISTMAS MESSAGE-->
+            <section class="love-note">
+                <h2> To my girl... </h2>
+                <p>
+                    This is our first christmas together even though we are spending it apart,
+                    i hope you never forget how loved and appreciated you are by me.I'd give anything to share the little moments with you,
+                    the laughter and the warmth of this beautiful season with you. Until then, here's a little reminder that you're always in my heart.
+                </p>
+            </section>
+
+            <!--photo memories-->
+            <section class="memories">
+                <h2> Little reminders </h2>
+                <div class=" photo-grid">
+                    <article class="memory">
+                        <img src="Images/img 1.jpg" alt="you're so beautiful">
+                        <p> you'll always shine like the star you are </p>
+                    </article>
+
+                    <article class="memory">
+                        <img src="Images/img 2.jpg" alt="you're the baddest">
+                        <p> You're the prettiest girl no one does it for me like you do. I love you girl </p>
+                    </article>
+
+                    <article class="memory">
+                        <img src="Images/img3.jpg" alt="Happiness looks good on you">
+                        <p> Your happiness is my happiness eternally devoted to ensuring your smile never fades </p>
+                    </article>
+
+                    <article class="memory">
+                        <img src="Images/img 4.jpg" alt="to many more">
+                        <p> I'm still in this if you still are i wanna do life with you. Especially when it gets hard </p>
+                    </article>
+                </div>
+            </section>
+
+            <!--VIDEO SECTION-->
+            <section class="memories">
+                <h2> Times worth looking back at </h2>
+                <div class="video-grid">
+                    <article class="video-card">
+                        <video controls playsinline preload="metadata">
+                            <source src="Videos/Video3.mp4" type="video/mp4">
+                            </video>
+                            <p> The first time we hangout </p>
+                    </article>
+                    </div>
+            </section>
+            <section class="memories">
+                <div class="video-grid">
+                    <article class="video-card">
+                        <video controls playsinline preload="metadata">
+                            <source src="Videos/Video6.mp4" type="video/mp4">
+                        </video>
+                        <p> First date </p>
+                    </article>
+                </div>
+            </section>
+            <section class="memories">
+            <div class="video-grid">
+                <article class="video-card">
+                    <video controls playsinline preload="metadata">
+                        <source src="Videos/Video4.mp4" type="video/mp4">
+                    </video>
+                    <p> Just because you look really good here</p>
+                </article>
+            </div>
+            </section>
+            <section class="memories">
+                <div class="video-grid">
+                    <article class="video-card">
+                        <video controls playinline preload="metadata">
+                            <source src="Videos/Video5.mp4" type="video/mp4">
+                        </video>
+                        <p> I really like this video what was going on here </p>
+                    </article>
+                </div>
+            </section>
+
+
+
+            <!--MUSIC CORNER-->
+            <section class="music">
+                <p class="eyebrow">  No pressure, </p>
+                <h2> Press play </h2>
+                <p>just a song.</p>
+                <iframe
+                    style="border-radius:12px"
+                    src="https://open.spotify.com/embed/track/06G1SCVVYRSDCFGMSnDvpv"
+                    width="100%"
+                    height="152"
+                    frameborder="0"
+                    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                    loading="lazy">
+                    </iframe>
+            </section>
+
+            <section class="surprise-message">
+                <h2>The last one, I swear</h2>
+                <p>Whenever you need a reminder of how loved you are, press this.</p>
+
+                <button type="button" class="note-btn"
+                    onclick="document.getElementById('letter').showModal()">
+                    Open a little love note
+                </button>
+
+                <dialog id="letter">
+                    <h3>You are my favourite part of every day</h3>
+                    <p>You make my world a little brighter</p>
+                    <p>I wish I could hold you close this Christmas.</p>
+                    <p> I would choose you in every lifetime.</p>
+                    <button type="button" class="note-btn"
+                        onclick="this.closest('dialog').close()">Close</button>
+                </dialog>
+            </section>
+
+
+            <!--footer-->
+            <footer class="closing">
+                <h2> Merry christmas with love </h2>
+
+                <p> Wishing you the best last week of the year, an even better 2027 full of love,
+                    memories and prosperity. </p>
+
+                    <span> Forever my girl 💗</span>
+            </footer>
+            </main>
+        <script src="js/main.js"></script>
+        </body>
+    </html>
